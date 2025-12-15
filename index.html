@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Birthday Cake</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #fff0f5;
+    font-family: 'Arial', sans-serif;
+}
+
+/* الكيكة */
+.cake-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: bounce 2s infinite ease-in-out, shake 1s infinite alternate;
+}
+
+.cake {
+    position: relative;
+    width: 220px;
+    height: 180px;
+}
+
+/* الطبقة السفلية */
+.layer-bottom {
+    position: absolute;
+    width: 220px;
+    height: 70px;
+    background: #ff6f91;
+    border-radius: 20px;
+    box-shadow: inset -4px -4px 8px rgba(0,0,0,0.2),
+                0 5px 15px rgba(0,0,0,0.2);
+    bottom: 0;
+}
+
+/* الطبقة العليا */
+.layer-top {
+    position: absolute;
+    width: 180px;
+    height: 60px;
+    background: #ffb6c1;
+    border-radius: 15px;
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.2),
+                0 4px 10px rgba(0,0,0,0.2);
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* كريمة على الطبقة العليا */
+.frosting {
+    position: absolute;
+    width: 180px;
+    height: 15px;
+    background: #fff0f5;
+    border-radius: 50% 50% 0 0;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ورود صغيرة على الكريمة */
+.rose {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    top: -5px;
+}
+.rose1 { left: 20px; }
+.rose2 { left: 80px; }
+.rose3 { left: 140px; }
+
+/* شمعة */
+.candle {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 50px;
+    background: #ffe135;
+    border-radius: 3px;
+}
+
+/* شعلة متحركة */
+.flame {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 18px;
+    background: orange;
+    border-radius: 50%;
+    box-shadow: 0 0 10px yellow, 0 0 20px orange;
+    animation: flicker 0.3s infinite alternate;
+}
+
+/* رقم 20 */
+.number {
+    font-size: 3em;
+    font-weight: 700;
+    color: #c2185b;
+    text-shadow: 2px 2px 5px rgba(255,255,255,0.7);
+    margin-top: 10px;
+}
+
+/* التحية */
+.greeting {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #c2185b;
+    margin-top: 5px;
+}
+
+/* حركة الشعلة */
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-48%) scale(1.1); opacity: 0.8; }
+    100% { transform: translateX(-52%) scale(0.9); opacity: 1; }
+}
+
+/* اهتزاز الكيكة */
+@keyframes shake {
+    0% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-4px) rotate(-2deg); }
+    50% { transform: translateX(0) rotate(0deg); }
+    75% { transform: translateX(4px) rotate(2deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+/* رفع وهبوط الكيكة */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+</style>
+</head>
+<body>
+
+<div class="cake-container">
+    <div class="cake">
+        <div class="layer-bottom"></div>
+        <div class="layer-top"></div>
+        <div class="frosting">
+            <div class="rose rose1"></div>
+            <div class="rose rose2"></div>
+            <div class="rose rose3"></div>
+        </div>
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+    </div>
+    <div class="number">20</div>
+    <div class="greeting">Happy birthday my Samson</div>
+</div>
+
+</body>
+      </html>
